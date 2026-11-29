@@ -1949,6 +1949,14 @@ daily/weekly missions, limited events, redemption codes.
 
 ## Owner-stated facts (log)
 
+- 2026-11-29 — **Bone Archer awakenings.** Owner typed them in chat:
+  Awakening I **Undying Will** — "Increases 20% knockback effect after entering
+  battle and rockets' CRIT Rate by 10%." Awakening III **Mark** — "Upon striking
+  the same target 3 times, inflict bonus damage equal to 6% of that target's Max
+  HP (cannot exceed 180% of the Bone Archer's Attack)." Recorded in
+  `heroDetailSeeds["bone-archer"].awakeningSkills` with
+  `sourceOwnerChat: "2026-11-29"` ("rockets'" kept verbatim).
+
 - 2026-11-11 — **Hero details must be translated into Vietnamese.** "The hero
   details aren't translated into VNese if user switch to VNese": talent,
   artifact-bonus, core and awakening descriptions now display in Vietnamese

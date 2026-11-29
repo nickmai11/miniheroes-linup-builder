@@ -22,6 +22,12 @@ export type HeroAwakeningSkill = {
       sourceUrl: string;
       sourceScreenshot?: never;
     }
+  | {
+      /** Date the owner typed the skill in chat; logged in the game docs. */
+      sourceOwnerChat: string;
+      sourceScreenshot?: never;
+      sourceUrl?: never;
+    }
 );
 
 /**
@@ -2149,6 +2155,23 @@ export const heroDetailSeeds: Record<string, HeroDetailSeed> = {
     divinities: ["melee-dmg-reduction", "knockback-effect"],
   },
   "bone-archer": {
+    // Owner typed I/III in chat on 2026-11-29 ("rockets'" kept verbatim).
+    awakeningSkills: [
+      {
+        stage: "I",
+        name: "Undying Will",
+        description:
+          "Increases 20% knockback effect after entering battle and rockets' CRIT Rate by 10%.",
+        sourceOwnerChat: "2026-11-29",
+      },
+      {
+        stage: "III",
+        name: "Mark",
+        description:
+          "Upon striking the same target 3 times, inflict bonus damage equal to 6% of that target's Max HP (cannot exceed 180% of the Bone Archer's Attack).",
+        sourceOwnerChat: "2026-11-29",
+      },
+    ],
     artifact: {
       name: "Blood Bow",
       iconUrl: "/artifacts/bone-archer.png",

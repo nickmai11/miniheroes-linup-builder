@@ -68,8 +68,10 @@ for (const [slug, hero] of Object.entries(heroDetailSeeds)) {
       );
       assert.ok(skill.name && skill.description);
       assert.ok(
-        Boolean(skill.sourceScreenshot) !== Boolean(skill.sourceUrl),
-        "each awakening has exactly one screenshot or external reference",
+        [skill.sourceScreenshot, skill.sourceUrl, skill.sourceOwnerChat].filter(
+          Boolean,
+        ).length === 1,
+        "each awakening has exactly one screenshot, external reference or owner-chat date",
       );
       if (skill.sourceUrl) {
         assert.match(

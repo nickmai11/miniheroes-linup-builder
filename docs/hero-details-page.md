@@ -110,7 +110,8 @@ button in the left column):
 Awakening I and III are recorded for **Sea Captain**, **Nezha**, **Shadow Fiend**,
 **Necromancer**, **Thrall**, **Jungle Envoy**, **Radiant Paladin**, **Silence**,
 **Gunslinger**, **Dark Knight**, **Arcane Saint**, **Witch Dictator**, **Silver
-Warrior**, and **Holy Healer**. The nine-hero 11.33–11.37 AM batch is complete;
+Warrior**, **Holy Healer**, and **Bone Archer** (owner typed in chat, 2026-11-29;
+`sourceOwnerChat` instead of a screenshot). The nine-hero 11.33–11.37 AM batch is complete;
 Jungle Envoy's follow-ups provide Pulse Nova and its fourth core, and Witch
 Dictator's 11.51.47 AM inner-panel scroll completes Dark Faded.
 Necromancer's III preserves the screenshot's exact ending,
