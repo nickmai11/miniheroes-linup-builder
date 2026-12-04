@@ -143,6 +143,7 @@ test("page and API guards independently enforce scope and cannot use another pag
   let path = "/lineups/12";
   let method = "GET";
   let publicPage = false;
+  const touched = [];
   const access = loadTypeScript("src/lib/app-access.ts", {
     react: { cache: (fn) => fn },
     "next/headers": {
@@ -155,11 +156,16 @@ test("page and API guards independently enforce scope and cannot use another pag
         throw Object.assign(new Error("redirect"), { target });
       },
     },
-    "@/lib/invitations": { findRegisteredDevice: async () => device },
+    "next/server": { after: (fn) => fn() },
+    "@/lib/invitations": {
+      findRegisteredDevice: async () => device,
+      touchDevice: async (id) => touched.push(id),
+    },
     "@/lib/admin-access": { isAdmin: async () => false },
     "@/lib/public-urls": { isPublicPage: async () => publicPage },
   });
   assert.equal(await access.hasAppAccess(), false);
+  assert.deepEqual(touched, [device.id]);
   await access.requirePageAccess("/lineups/12");
   assert.deepEqual(await access.accessibleLineupIds(), [12, 34]);
   await assert.rejects(access.requireAppAccess(), /redirect/);

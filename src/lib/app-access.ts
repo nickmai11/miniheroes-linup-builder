@@ -3,7 +3,9 @@ import "server-only";
 import { cache } from "react";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { findRegisteredDevice } from "@/lib/invitations";
+import { after } from "next/server";
+import { findRegisteredDevice, touchDevice } from "@/lib/invitations";
+import { reportAccessError } from "@/lib/access-error";
 import {
   DEVICE_COOKIE,
   deviceCanReadPage,
@@ -15,7 +17,16 @@ import { isAdmin } from "@/lib/admin-access";
 
 // Request-scoped only: authorization is never shared between visitors.
 export const getRegisteredDevice = cache(async () => {
-  return findRegisteredDevice((await cookies()).get(DEVICE_COOKIE)?.value);
+  const device = await findRegisteredDevice(
+    (await cookies()).get(DEVICE_COOKIE)?.value,
+  );
+  if (device)
+    after(() =>
+      touchDevice(device.id).catch((error) =>
+        reportAccessError("device-last-access", error),
+      ),
+    );
+  return device;
 });
 
 export const hasAppAccess = cache(async (): Promise<boolean> => {

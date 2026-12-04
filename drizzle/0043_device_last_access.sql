@@ -1,0 +1,1 @@
+ALTER TABLE "registered_devices" ADD COLUMN "last_accessed_at" timestamp with time zone;

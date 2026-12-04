@@ -22,6 +22,7 @@ export type ManagedUser = {
   kind: "admin" | "invited";
   isYou: boolean;
   createdAt: string | null;
+  lastAccessedAt: string | null;
   fullAccess: boolean;
   /** Reads every private lineup and build. */
   allContent: boolean;

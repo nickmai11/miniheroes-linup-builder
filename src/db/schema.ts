@@ -175,6 +175,7 @@ export const registeredDevices = pgTable("registered_devices", {
   createdAt: timestamp("created_at", { withTimezone: true })
     .notNull()
     .defaultNow(),
+  lastAccessedAt: timestamp("last_accessed_at", { withTimezone: true }),
 });
 
 /** Each invitation belongs to one device; a device can redeem many invitations. */

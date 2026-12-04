@@ -106,6 +106,20 @@ export async function findRegisteredDevice(
   return deviceAccess(db, hashInvitationSecret(token));
 }
 
+/** Record a visit; at most one write per device every 5 minutes. */
+export async function touchDevice(id: number): Promise<void> {
+  const { registeredDevices: devices } = schema;
+  await db
+    .update(devices)
+    .set({ lastAccessedAt: sql`now()` })
+    .where(
+      and(
+        eq(devices.id, id),
+        sql`(${devices.lastAccessedAt} is null or ${devices.lastAccessedAt} < now() - interval '5 minutes')`,
+      ),
+    );
+}
+
 /** Rotate the credential without changing any of the device's grants. */
 export async function rotateDeviceToken(
   token: unknown,

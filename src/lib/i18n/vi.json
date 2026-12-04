@@ -536,6 +536,8 @@
   "You": "Bạn",
   "User #{id}": "Người dùng #{id}",
   "Joined {date}": "Tham gia ngày {date}",
+  "Last access {date}": "Truy cập lần cuối {date}",
+  "No access recorded": "Chưa ghi nhận truy cập",
   "Revoke access for \"{name}\"?": "Thu hồi quyền truy cập của \"{name}\"?",
   "This removes this browser registration, nickname, shares, follows, and votes. The user will need a new access code to return. Public pages remain accessible.": "Thao tác này xóa đăng ký trình duyệt, biệt danh, nội dung được chia sẻ, lượt theo dõi và bình chọn. Người dùng cần mã truy cập mới để quay lại. Các trang công khai vẫn có thể truy cập.",
   "Revoke access": "Thu hồi quyền truy cập",

@@ -140,6 +140,16 @@ function UserRow({
             {user.createdAt && (
               <> · {t("Joined {date}", { date: formatDate(user.createdAt) })}</>
             )}
+            {user.kind === "invited" && (
+              <>
+                {" · "}
+                {user.lastAccessedAt
+                  ? t("Last access {date}", {
+                      date: formatDate(user.lastAccessedAt, true),
+                    })
+                  : t("No access recorded")}
+              </>
+            )}
           </p>
         </div>
         {user.kind === "invited" && (
